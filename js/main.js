@@ -61,8 +61,9 @@
   function initNavigation() {
     const header = document.querySelector("[data-header]");
     const toggle = document.querySelector("[data-menu-toggle]");
-    const navigation = document.querySelector("[data-navigation]");
-    if (!header || !toggle || !navigation) return;
+    const menu = document.querySelector("[data-mobile-menu]");
+    const closeButton = document.querySelector("[data-menu-close]");
+    if (!header || !toggle || !menu || !closeButton) return;
 
     const updateHeader = function () {
       header.classList.toggle("is-scrolled", window.scrollY > 12);
@@ -70,27 +71,42 @@
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
 
-    const closeMenu = function () {
+    const closeMenu = function (restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Menü öffnen");
-      navigation.classList.remove("is-open");
-      document.body.classList.remove("menu-open");
+      document.body.classList.remove("no-scroll");
+      if (restoreFocus) toggle.focus();
     };
     toggle.addEventListener("click", function () {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Menü öffnen" : "Menü schließen");
-      navigation.classList.toggle("is-open", !isOpen);
-      document.body.classList.toggle("menu-open", !isOpen);
+      menu.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      document.body.classList.add("no-scroll");
+      closeButton.focus();
     });
-    navigation.addEventListener("click", function (event) {
-      if (event.target.closest("a")) closeMenu();
+    closeButton.addEventListener("click", function () { closeMenu(true); });
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMenu(false);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
+      if (menu.hidden) return;
+      if (event.key === "Escape") {
+        closeMenu(true);
+      } else if (event.key === "Tab") {
+        const focusable = menu.querySelectorAll("a[href], button");
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 650) closeMenu();
+      if (window.innerWidth > 650) closeMenu(false);
     });
   }
 

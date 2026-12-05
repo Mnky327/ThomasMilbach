@@ -18,10 +18,10 @@
         <span class="brand-mark" aria-hidden="true">M.</span>
         <span class="brand-copy"><strong>Milbach</strong><small>Architekturbüro · Essen</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Menü öffnen" data-menu-toggle>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Menü öffnen" data-menu-toggle>
         <span></span><span></span>
       </button>
-      <nav class="primary-nav" id="primary-navigation" aria-label="Hauptnavigation" data-navigation>
+      <nav class="primary-nav" aria-label="Hauptnavigation">
         <a href="#leistungen">Leistungen</a>
         <a href="#projekte">Projekte</a>
         <a href="#buero">Büro</a>
@@ -31,6 +31,23 @@
       </nav>
     </div>
   </header>
+  <div class="mobile-menu" id="mobile-navigation" data-mobile-menu hidden>
+    <div class="header-inner mobile-menu-header">
+      <a class="brand" href="./index.html" aria-label="Architekturbüro Milbach – Startseite">
+        <span class="brand-mark" aria-hidden="true">M.</span>
+        <span class="brand-copy"><strong>Milbach</strong><small>Architekturbüro · Essen</small></span>
+      </a>
+      <button class="mobile-menu-close" type="button" aria-label="Menü schließen" data-menu-close><span aria-hidden="true">×</span></button>
+    </div>
+    <nav class="mobile-nav section-shell" aria-label="Mobile Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#buero">Büro</a>
+      <a href="#referenzen">Referenzen</a>
+      <a href="#presse">Presse</a>
+      <a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 
   <main id="hauptinhalt">
     <section class="hero section-shell" id="start">
@@ -201,10 +218,16 @@
               <label>Name <input name="name" autocomplete="name" required></label>
               <label>E-Mail <input name="email" type="email" autocomplete="email" required></label>
             </div>
-            <div class="form-pair">
-              <label>Telefon <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
-              <label>Bauvorhaben <select name="project-type" required><option value="" selected disabled>Bitte auswählen</option><option>Neubau</option><option>Umbau &amp; Sanierung</option><option>Gutachten &amp; Beratung</option><option>Sonstiges</option></select></label>
-            </div>
+            <label>Telefon <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <fieldset class="project-options">
+              <legend>Bauvorhaben</legend>
+              <div class="project-option-list">
+                <label><input type="radio" name="project-type" value="Neubau" required><span>Neubau</span></label>
+                <label><input type="radio" name="project-type" value="Umbau &amp; Sanierung"><span>Umbau &amp; Sanierung</span></label>
+                <label><input type="radio" name="project-type" value="Gutachten &amp; Beratung"><span>Gutachten &amp; Beratung</span></label>
+                <label><input type="radio" name="project-type" value="Sonstiges"><span>Sonstiges</span></label>
+              </div>
+            </fieldset>
             <label>Ihre Nachricht <textarea name="message" rows="4" required></textarea></label>
             <p class="form-note">Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Ihre Angaben werden nicht über diese Website übertragen.</p>
             <div class="form-submit"><button class="button button-dark" type="submit">Nachricht vorbereiten <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite" data-form-status></p></div>
@@ -227,7 +250,7 @@
 
   <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-title">
     <div class="dialog-shell">
-      <button class="dialog-close" type="button" aria-label="Projektansicht schließen" data-dialog-close>Schließen <span aria-hidden="true">×</span></button>
+      <button class="dialog-close" type="button" aria-label="Schließen" data-dialog-close><span aria-hidden="true">×</span></button>
       <div class="dialog-image image-frame"><img src="" alt="" data-dialog-image></div>
       <div class="dialog-content"><p class="eyebrow" data-dialog-meta></p><h2 id="dialog-title" data-dialog-title></h2><p data-dialog-description></p><div class="dialog-gallery" data-dialog-gallery aria-label="Weitere Projektbilder"></div></div>
     </div>
